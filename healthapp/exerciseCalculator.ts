@@ -1,3 +1,5 @@
+import { parseArguments } from './utils/argumentParser.ts';
+
 interface Results {
     periodLength: number,
     trainingDays: number,
@@ -38,4 +40,18 @@ const calculateExercises = (hoursArray: number[], target: number): Results => {
 
     }
 }
-console.log(calculateExercises([3, 0, 2, 4.5, 0, 3, 1],2))
+
+try {
+    const values = parseArguments(process.argv.slice(2));
+    if (values.length < 2) {
+        throw new Error('Not enough arguments');
+    }
+    const [target, ...hoursArray] = values;
+    console.log(calculateExercises(hoursArray, target));
+} catch (error: unknown) {
+    let errorMessage = 'Something went wrong: ';
+    if (error instanceof Error) {
+        errorMessage += error.message;
+    }
+    console.error(errorMessage);
+}

@@ -1,3 +1,4 @@
+import { parseArguments } from './utils/argumentParser.ts';
 
 const calculateBmi = (height: number, weight: number) => {
     const bmi = weight / ((height/100) ** 2)
@@ -22,4 +23,17 @@ const calculateBmi = (height: number, weight: number) => {
 
 }
 
-console.log(calculateBmi(180,74))
+try {
+    const values = parseArguments(process.argv.slice(2));
+    if (values.length !== 2) {
+        throw new Error(values.length < 2 ? 'Not enough arguments' : 'Too many arguments');
+    }
+    const [height, weight] = values;
+    console.log(calculateBmi(height,weight))
+} catch (error: unknown) {
+    let errorMessage = 'Something went wrong: ';
+    if (error instanceof Error) {
+        errorMessage += error.message;
+    }
+    console.error(errorMessage);
+}
