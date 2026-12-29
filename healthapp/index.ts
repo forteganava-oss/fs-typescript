@@ -10,16 +10,16 @@ app.get('/hello', (_req, res) => {
 app.get('/bmi', (req, res) => {
     const { height, weight } = req.query;
     if (!height || !weight) {
-        return res.status(400).json({error: "malformatted parameters"})
+        return res.status(400).json({ error: "malformatted parameters" });
 
-           }
+    }
     const numHeight = Number(height);
     const numWeight = Number(weight);
     if (isNaN(numHeight) || isNaN(numWeight) || numHeight <= 0 || numWeight <= 0) {
         return res.status(400).json({ error: "malformatted parameters" });
     }
-    
-    
+
+
 
     return res.json({
         height: Number(height),
@@ -29,6 +29,7 @@ app.get('/bmi', (req, res) => {
     });
 });
 app.post('/exercises', (req, res) => {
+    // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
     const { daily_exercises, target } = req.body;
     if (!daily_exercises || target === undefined) {
         return res.status(400).json({ error: 'parameters missing' });
@@ -40,8 +41,9 @@ app.post('/exercises', (req, res) => {
     ) {
         return res.status(400).json({ error: 'malformatted parameters' });
     }
+    // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
     return res.send(calculateExercises(daily_exercises, target));
-})
+});
 
 
 const PORT = 3000;
