@@ -9,16 +9,22 @@ app.get('/hello', (_req, res) => {
 });
 app.get('/bmi', (req, res) => {
     const { height, weight } = req.query;
+    if (!height || !weight) {
+        return res.status(400).json({error: "malformatted parameters"})
+
+           }
     const numHeight = Number(height);
     const numWeight = Number(weight);
-    if (!numHeight || !numWeight) {
-        res.status(404).json({ error: "malformatted parameters" });
+    if (isNaN(numHeight) || isNaN(numWeight) || numHeight <= 0 || numWeight <= 0) {
+        return res.status(400).json({ error: "malformatted parameters" });
     }
+    
+    
 
-    res.json({
-        height: numHeight,
-        weight: numWeight,
-        bmi: calculateBmi(numHeight, numWeight)
+    return res.json({
+        height: Number(height),
+        weight: Number(weight),
+        bmi: calculateBmi(Number(height), Number(weight))
 
     });
 });
