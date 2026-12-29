@@ -1,6 +1,6 @@
 import { parseArguments } from './utils/argumentParser.ts';
 
-const calculateBmi = (height: number, weight: number) => {
+const calculateBmi = (height: number, weight: number): string => {
     const bmi = weight / ((height/100) ** 2)
     switch(true) {
         case (bmi<16):
@@ -20,6 +20,7 @@ const calculateBmi = (height: number, weight: number) => {
         case (bmi>= 40):
             return 'Obese(Class III)'
     }
+    throw new Error('Unable to classify BMI');
 
 }
 
