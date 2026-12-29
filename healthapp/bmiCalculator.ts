@@ -1,6 +1,6 @@
 import { parseArguments } from './utils/argumentParser.ts';
 
-const calculateBmi = (height: number, weight: number): string => {
+export const calculateBmi = (height: number, weight: number): string => {
     const bmi = weight / ((height/100) ** 2)
     switch(true) {
         case (bmi<16):
@@ -23,8 +23,8 @@ const calculateBmi = (height: number, weight: number): string => {
     throw new Error('Unable to classify BMI');
 
 }
-
-try {
+if (process.argv[1] === import.meta.filename){
+    try {
     const values = parseArguments(process.argv.slice(2));
     if (values.length !== 2) {
         throw new Error(values.length < 2 ? 'Not enough arguments' : 'Too many arguments');
@@ -37,4 +37,5 @@ try {
         errorMessage += error.message;
     }
     console.error(errorMessage);
+}
 }
