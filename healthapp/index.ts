@@ -1,29 +1,45 @@
 import express from 'express';
 import { calculateBmi } from './bmiCalculator.ts';
+import { calculateExercises } from './exerciseCalculator.ts';
 const app = express();
+app.use(express.json());
 
-app.get('/hello', (_req,res) => {
+app.get('/hello', (_req, res) => {
     res.send('Hello Full Stack!');
 });
-app.get('/bmi', (req,res) => {
-    const {height,weight} = req.query;
+app.get('/bmi', (req, res) => {
+    const { height, weight } = req.query;
     const numHeight = Number(height);
     const numWeight = Number(weight);
     if (!numHeight || !numWeight) {
-        res.status(404).json({error: "malformatted parameters"});
+        res.status(404).json({ error: "malformatted parameters" });
     }
-    
+
     res.json({
         height: numHeight,
         weight: numWeight,
-        bmi:calculateBmi(numHeight,numWeight) 
+        bmi: calculateBmi(numHeight, numWeight)
 
     });
-
 });
+app.post('/exercises', (req, res) => {
+    const { daily_exercises, target } = req.body;
+    if (!daily_exercises || target === undefined) {
+        return res.status(400).json({ error: 'parameters missing' });
+    }
+    if (
+        isNaN(Number(target)) ||
+        !Array.isArray(daily_exercises) ||
+        daily_exercises.some((hours) => isNaN(Number(hours)))
+    ) {
+        return res.status(400).json({ error: 'malformatted parameters' });
+    }
+    return res.send(calculateExercises(daily_exercises, target));
+})
 
-const PORT = 3003;
 
-app.listen(PORT,() => {
+const PORT = 3000;
+
+app.listen(PORT, () => {
     console.log(`Server running on PORT: ${PORT}`);
 });

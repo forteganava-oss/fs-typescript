@@ -10,7 +10,7 @@ interface Results {
     average: number,
 }
 
-const calculateExercises = (hoursArray: number[], target: number): Results => {
+export const calculateExercises = (hoursArray: number[], target: number): Results => {
     const periodLength = hoursArray.length;
     const trainingDays = hoursArray.filter(d => d>0).length;
     const average = hoursArray.reduce((sum,d) => sum + d,0)/periodLength;
@@ -40,8 +40,8 @@ const calculateExercises = (hoursArray: number[], target: number): Results => {
 
     };
 };
-
-try {
+if (process.argv[1] === import.meta.filename) {
+    try {
     const values = parseArguments(process.argv.slice(2));
     if (values.length < 2) {
         throw new Error('Not enough arguments');
@@ -54,4 +54,5 @@ try {
         errorMessage += error.message;
     }
     console.error(errorMessage);
+}
 }
