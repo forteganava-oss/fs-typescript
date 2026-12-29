@@ -29,20 +29,27 @@ app.get('/bmi', (req, res) => {
     });
 });
 app.post('/exercises', (req, res) => {
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
-    const { daily_exercises, target } = req.body;
-    if (!daily_exercises || target === undefined) {
+    const body: unknown = req.body;
+    if (typeof body !== 'object' || body === null || Array.isArray(body)) {
         return res.status(400).json({ error: 'parameters missing' });
     }
+    if (!('daily_exercises' in body) || !('target' in body) || body.target === undefined) {
+        return res.status(400).json({ error: 'parameters missing' });
+    }
+
+    const { daily_exercises: dailyExercises, target } = body;
+    const numTarget = Number(target);
+    if (!dailyExercises || !Array.isArray(dailyExercises)) {
+        return res.status(400).json({ error: 'malformatted parameters' });
+    }
+    const numDailyExercises = dailyExercises.map((hours: unknown) => Number(hours));
     if (
-        isNaN(Number(target)) ||
-        !Array.isArray(daily_exercises) ||
-        daily_exercises.some((hours) => isNaN(Number(hours)))
+        !Number.isFinite(numTarget) ||
+        numDailyExercises.some(hours => !Number.isFinite(hours))
     ) {
         return res.status(400).json({ error: 'malformatted parameters' });
     }
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
-    return res.send(calculateExercises(daily_exercises, target));
+    return res.send(calculateExercises(numDailyExercises, numTarget));
 });
 
 
