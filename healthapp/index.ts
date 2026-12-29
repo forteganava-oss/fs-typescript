@@ -3,12 +3,12 @@ import { calculateBmi } from './bmiCalculator.ts';
 const app = express();
 
 app.get('/hello', (_req,res) => {
-    res.send('Hello Full Stack!')
+    res.send('Hello Full Stack!');
 });
 app.get('/bmi', (req,res) => {
     const {height,weight} = req.query;
     const numHeight = Number(height);
-    const numWeight = Number(weight)
+    const numWeight = Number(weight);
     if (!numHeight || !numWeight) {
         res.status(404).json({error: "malformatted parameters"});
     }
@@ -18,12 +18,12 @@ app.get('/bmi', (req,res) => {
         weight: numWeight,
         bmi:calculateBmi(numHeight,numWeight) 
 
-    })
+    });
 
-})
+});
 
 const PORT = 3003;
 
 app.listen(PORT,() => {
-    console.log(`Server running on PORT: ${PORT}`)
-})
+    console.log(`Server running on PORT: ${PORT}`);
+});
