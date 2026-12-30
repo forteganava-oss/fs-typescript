@@ -10,16 +10,16 @@ app.get('/hello', (_req, res) => {
 app.get('/bmi', (req, res) => {
     const { height, weight } = req.query;
     if (!height || !weight) {
-        return res.status(400).json({ error: "malformatted parameters" });
+        return res.status(400).json({error: "malformatted parameters"});
 
-    }
+           }
     const numHeight = Number(height);
     const numWeight = Number(weight);
-    if (isNaN(numHeight) || isNaN(numWeight) || numHeight <= 0 || numWeight <= 0) {
-        return res.status(400).json({ error: "malformatted parameters" });
+    if (isNaN(numHeight) || isNaN(numHeight) || numHeight <= 0 || numWeight <= 0) {
+        return res.status(400).json({ error: "only positive numbers accepted" });
     }
-
-
+    
+    
 
     return res.json({
         height: Number(height),
@@ -29,27 +29,20 @@ app.get('/bmi', (req, res) => {
     });
 });
 app.post('/exercises', (req, res) => {
-    const body: unknown = req.body;
-    if (typeof body !== 'object' || body === null || Array.isArray(body)) {
+    // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment 
+    const { daily_exercises, target } = req.body;
+    if (!daily_exercises || target === undefined) {
         return res.status(400).json({ error: 'parameters missing' });
     }
-    if (!('daily_exercises' in body) || !('target' in body) || body.target === undefined) {
-        return res.status(400).json({ error: 'parameters missing' });
-    }
-
-    const { daily_exercises: dailyExercises, target } = body;
-    const numTarget = Number(target);
-    if (!dailyExercises || !Array.isArray(dailyExercises)) {
-        return res.status(400).json({ error: 'malformatted parameters' });
-    }
-    const numDailyExercises = dailyExercises.map((hours: unknown) => Number(hours));
     if (
-        !Number.isFinite(numTarget) ||
-        numDailyExercises.some(hours => !Number.isFinite(hours))
+        isNaN(Number(target)) ||
+        !Array.isArray(daily_exercises) ||
+        daily_exercises.some((hours) => isNaN(Number(hours)))
     ) {
         return res.status(400).json({ error: 'malformatted parameters' });
     }
-    return res.send(calculateExercises(numDailyExercises, numTarget));
+    // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
+    return res.send(calculateExercises(daily_exercises, Number(target)));
 });
 
 
