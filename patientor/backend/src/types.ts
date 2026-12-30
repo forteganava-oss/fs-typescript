@@ -14,3 +14,4 @@ export interface PatientInfo {
 }
 
 export type NonSensitivityPatientInfo = Omit<PatientInfo, 'ssn'>;
+export type NewPatientInfo = Omit<PatientInfo, 'id'>;
