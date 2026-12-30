@@ -15,7 +15,7 @@ app.get('/bmi', (req, res) => {
            }
     const numHeight = Number(height);
     const numWeight = Number(weight);
-    if (isNaN(numHeight) || isNaN(numHeight) || numHeight <= 0 || numWeight <= 0) {
+    if (isNaN(numHeight) || isNaN(numWeight) || numHeight <= 0 || numWeight <= 0) {
         return res.status(400).json({ error: "malformatted parameters" });
     }
     
