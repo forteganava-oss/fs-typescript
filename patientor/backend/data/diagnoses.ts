@@ -1,4 +1,5 @@
-const data = [
+import type { DiagnosisInfo } from "../src/types.ts";
+const data: DiagnosisInfo[] = [
   {
     "code": "M24.2",
     "name": "Disorder of ligament",

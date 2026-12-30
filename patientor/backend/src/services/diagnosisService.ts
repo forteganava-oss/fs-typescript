@@ -1,10 +1,12 @@
-import diagnosisData from '../../data/diagnoses.ts';
-import type { DiagnosisEntry } from '../types.ts';
+import diagnoses from '../../data/diagnoses.ts';
 
-const diagnoses: DiagnosisEntry[] = diagnosisData;
-const getDiagnoses = (): DiagnosisEntry[] => {
+import type { DiagnosisInfo } from '../types.ts';
+
+
+const getDiagnoses = (): DiagnosisInfo[] => {
     return diagnoses;
 };
+
 
 const addDiagnosis = () => {
     return null;
