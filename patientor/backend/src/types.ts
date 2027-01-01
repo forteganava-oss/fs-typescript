@@ -9,7 +9,7 @@ export interface DiagnosisInfo {
     name: string;
     latin?: string; 
 };
-export const Genre = {
+export const Gender = {
     Male: "male",
     Female: "female",
     Other: "other",
@@ -18,10 +18,10 @@ export const NewPatientSchema = z.object({
     name: z.string(),
     dateOfBirth: z.iso.date(),
     ssn: z.string(),
-    genre: z.enum(Genre),
+    gender: z.enum(Gender),
     occupation: z.string(),
 });
-export type Genre = typeof Genre[keyof typeof Genre];
+export type Gender = typeof Gender[keyof typeof Gender];
 
 export type NonSensitivityPatientInfo = Omit<PatientInfo, 'ssn'>;
 export type NewPatientInfo = z.infer<typeof NewPatientSchema>;

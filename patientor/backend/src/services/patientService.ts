@@ -4,11 +4,11 @@ import { randomUUID } from 'node:crypto';
 
 
 const getNonSensitivePatientInfo = ():NonSensitivityPatientInfo[] => {
-    return patients.map(({id,name,dateOfBirth,genre,occupation}) => ({
+    return patients.map(({id,name,dateOfBirth,gender,occupation}) => ({
         id,
         name,
         dateOfBirth,
-        genre,
+        gender,
         occupation
     }));
 };
