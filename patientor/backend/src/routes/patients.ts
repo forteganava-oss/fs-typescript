@@ -1,23 +1,17 @@
 import express from 'express';
 import patientService from '../services/patientService.ts';
-/* eslint-disable @typescript-eslint/no-unsafe-assignment */
+import parseNewPatientInfo from '../utils.ts';
 const router = express.Router();
-router.get('/',(_req,resp) => {
+router.get('/',(_req,res) => {
     const data = patientService.getNonSensitivePatientInfo();
-    resp.send(data);
+    res.send(data);
 
 });
 
-router.post('/', (req,resp) => {
-    const {name,dateOfBirth,ssn,gender,occupation} = req.body;
-    const addedPatient = patientService.addPatient({
-        name,
-        dateOfBirth,
-        ssn,
-        gender,
-        occupation,
-    });
-    resp.json(addedPatient);
+router.post('/', (req,res) => {
+    const newPatientInfo = parseNewPatientInfo(req.body);
+    const addedPatient = patientService.addPatient(newPatientInfo);
+    res.json(addedPatient);
 
 });
 
