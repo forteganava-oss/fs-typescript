@@ -1,18 +1,33 @@
-import express from 'express';
+import express, { type NextFunction, type Request, type Response } from 'express';
 import patientService from '../services/patientService.ts';
-import parseNewPatientInfo from '../utils.ts';
+import { z } from 'zod';
+import { NewPatientSchema, type NewPatientInfo, type PatientInfo } from '../types.ts';
 const router = express.Router();
-router.get('/',(_req,res) => {
+router.get('/', (_req, res) => {
     const data = patientService.getNonSensitivePatientInfo();
     res.send(data);
 
 });
+const newPatientParser = (req: Request, _res: Response, next: NextFunction) => {
+    try {
+        NewPatientSchema.parse(req.body);
+        next();
+    } catch (error: unknown) {
+        next(error);
+    }
+}
 
-router.post('/', (req,res) => {
-    const newPatientInfo = parseNewPatientInfo(req.body);
-    const addedPatient = patientService.addPatient(newPatientInfo);
+router.post('/', newPatientParser, (req: Request<unknown, unknown, NewPatientInfo>, res: Response<PatientInfo>) => {
+    const addedPatient = patientService.addPatient(req.body);
     res.json(addedPatient);
-
 });
+const errorMiddleware = (error: unknown, _req: Request, res: Response, next: NextFunction) => { 
+  if (error instanceof z.ZodError) {
+    res.status(400).send({ error: error.issues });
+  } else {
+    next(error);
+  }
+};
+router.use(errorMiddleware);
 
 export default router;

@@ -1,3 +1,9 @@
+import {z} from 'zod';
+
+
+
+
+
 export interface DiagnosisInfo {
     code: string;
     name: string;
@@ -8,15 +14,15 @@ export const Genre = {
     Female: "female",
     Other: "other",
 } as const;
-export interface PatientInfo {
-    id: string;
-    name: string;
-    dateOfBirth: string;
-    ssn: string;
-    gender: Genre;
-    occupation: string;
-}
+export const NewPatientSchema = z.object({
+    name: z.string(),
+    dateOfBirth: z.iso.date(),
+    ssn: z.string(),
+    genre: z.enum(Genre),
+    occupation: z.string(),
+});
 export type Genre = typeof Genre[keyof typeof Genre];
 
 export type NonSensitivityPatientInfo = Omit<PatientInfo, 'ssn'>;
-export type NewPatientInfo = Omit<PatientInfo, 'id'>;
+export type NewPatientInfo = z.infer<typeof NewPatientSchema>;
+export interface PatientInfo extends NewPatientInfo { id: string;};
