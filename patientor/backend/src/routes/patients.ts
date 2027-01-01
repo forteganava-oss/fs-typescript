@@ -1,7 +1,7 @@
 import express, { type NextFunction, type Request, type Response } from 'express';
 import patientService from '../services/patientService.ts';
-import { z } from 'zod';
 import { NewPatientSchema, type NewPatientInfo, type PatientInfo } from '../types.ts';
+import {z} from 'zod';
 const router = express.Router();
 router.get('/', (_req, res) => {
     const data = patientService.getNonSensitivePatientInfo();
@@ -15,7 +15,7 @@ const newPatientParser = (req: Request, _res: Response, next: NextFunction) => {
     } catch (error: unknown) {
         next(error);
     }
-}
+};
 
 router.post('/', newPatientParser, (req: Request<unknown, unknown, NewPatientInfo>, res: Response<PatientInfo>) => {
     const addedPatient = patientService.addPatient(req.body);
